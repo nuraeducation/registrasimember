@@ -8,7 +8,7 @@ Halaman formulir tayang di GitHub Pages. Data yang dikirim disimpan ke Google Sp
 
 ## Isi
 
-- `docs/index.html`: halaman formulir di GitHub Pages.
+- `index.html` di branch `gh-pages`: halaman formulir yang tayang di GitHub Pages.
 - `Code.gs`: skrip server (di editor Apps Script bernama `Kode.gs`). Daftar program dan harga, jadwal, serta nomor admin ada di bagian atas file.
 - `Api.gs`: penerima data dari halaman GitHub Pages.
 - `Index.html`: formulir cadangan yang ditayangkan langsung oleh Apps Script.
@@ -20,8 +20,8 @@ Halaman formulir tayang di GitHub Pages. Data yang dikirim disimpan ke Google Sp
 3. Jalankan fungsi `setup` sekali dan izinkan aksesnya.
 4. Isi sheet `Pengaturan`: Periode, Info Pembayaran, dan Status Formulir (BUKA atau TUTUP).
 5. **Terapkan > Deployment baru > Aplikasi web**. Jalankan sebagai: Saya. Yang memiliki akses: Siapa saja.
-6. Salin URL aplikasi web ke konstanta `API` di `docs/index.html`.
-7. Di GitHub: **Settings > Pages > Deploy from a branch**, pilih `main` dan folder `/docs`.
+6. Di branch `gh-pages`, isi konstanta `API` pada `index.html` dengan URL aplikasi web tersebut.
+7. GitHub Pages memakai branch `gh-pages`. Bisa dicek di **Settings > Pages**.
 
 ## Kalau ada perubahan
 
@@ -29,6 +29,6 @@ Halaman formulir tayang di GitHub Pages. Data yang dikirim disimpan ke Google Sp
 |---|---|
 | Periode, info pembayaran, buka atau tutup | Ubah di sheet `Pengaturan`. Langsung berlaku saat halaman dibuka ulang. |
 | Harga, jadwal, nomor admin | Ubah di Apps Script, lalu **Terapkan > Kelola deployment > Edit > Versi baru**. |
-| Tampilan formulir | Ubah `docs/index.html` di GitHub. Berlaku setelah GitHub Pages selesai membangun ulang. |
+| Tampilan formulir | Ubah `index.html` di branch `gh-pages`. Berlaku setelah GitHub Pages selesai membangun ulang. |
 
 Mengubah `Code.gs` atau `Api.gs` di GitHub tidak otomatis mengubah skrip yang berjalan di Apps Script.
