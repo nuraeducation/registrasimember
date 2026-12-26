@@ -1,6 +1,6 @@
 # Registrasi Member Nura Education
 
-Formulir pendaftaran khusus member aktif (daftar ulang atau ambil program baru).
+Formulir perpanjangan bimbel khusus member aktif Nura Education.
 
 **Link formulir:** https://nuraeducation.github.io/registrasimember/
 
