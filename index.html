@@ -20,15 +20,15 @@
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   body {
-    margin: 0; background: var(--kertas); color: var(--tinta);
+    margin: 0; background: var(--kertas); color: var(--tinta); text-align: center;
     font: 500 16px/1.5 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   }
   .wadah { max-width: 520px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
 
   header { background: var(--malam); color: #fff; padding: 24px 0 104px; }
-  .logo { display: block; width: 124px; height: auto; padding: 10px; background: #fff; border-radius: 16px; }
+  .logo { display: block; margin: 0 auto; width: 124px; height: auto; padding: 10px; background: #fff; border-radius: 16px; }
   h1 { margin: 18px 0 6px; font-size: clamp(28px, 8vw, 36px); line-height: 1.12; letter-spacing: -.025em; font-weight: 800; }
-  .khusus { margin: 0; color: #D3D6F5; }
+  .khusus { margin: 0; color: #D3D6F5; text-wrap: balance; }
   main { padding-bottom: 32px; }
 
   /* Kartu bergaya sertifikat keanggotaan hitam emas */
@@ -77,16 +77,16 @@
   .k-catatan { margin: 10px 0 0; text-align: center; font-size: 12px; color: var(--redup); }
 
   fieldset { min-width: 0; margin: 34px 0 0; padding: 0; border: 0; }
-  legend { margin-bottom: 12px; padding: 0; font-size: 19px; font-weight: 800; letter-spacing: -.01em; }
+  legend { width: 100%; margin-bottom: 12px; padding: 0; text-align: center; font-size: 19px; font-weight: 800; letter-spacing: -.01em; }
   .isian { margin-top: 14px; }
   legend + .isian { margin-top: 0; }
   .judul { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; }
   input[type=text], input[type=tel], input[type=email], select, textarea {
-    width: 100%; height: 48px; padding: 0 14px; font: inherit; color: var(--tinta);
+    width: 100%; height: 48px; padding: 0 14px; font: inherit; text-align: center; color: var(--tinta);
     background: #fff; border: 1.5px solid var(--garis); border-radius: 10px;
   }
   select {
-    appearance: none; -webkit-appearance: none; padding-right: 40px;
+    appearance: none; -webkit-appearance: none; padding-left: 40px; padding-right: 40px; text-align-last: center;
     background-image: linear-gradient(45deg, transparent 50%, var(--malam) 50%), linear-gradient(135deg, var(--malam) 50%, transparent 50%);
     background-position: calc(100% - 22px) 21px, calc(100% - 16px) 21px; background-size: 6px 6px; background-repeat: no-repeat;
   }
@@ -106,12 +106,12 @@
   .unggah input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
   .unggah:focus-within { outline: 3px solid var(--cahaya); outline-offset: 2px; }
   .unggah strong { display: block; }
-  .unggah small { color: var(--redup); font-size: 13px; }
-  .pratinjau { display: flex; align-items: center; gap: 12px; margin-top: 10px; font-size: 14px; overflow-wrap: anywhere; }
+  .unggah small { display: block; color: var(--redup); font-size: 13px; text-wrap: balance; }
+  .pratinjau { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 10px; font-size: 14px; overflow-wrap: anywhere; }
   .pratinjau img { flex: none; width: 56px; height: 56px; object-fit: cover; border: 1px solid var(--garis); border-radius: 8px; }
 
-  .setuju { display: flex; gap: 12px; align-items: flex-start; margin-top: 30px; cursor: pointer; }
-  .setuju input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--malam); }
+  .setuju { display: block; margin-top: 30px; cursor: pointer; text-wrap: balance; }
+  .setuju input { width: 22px; height: 22px; margin: 0 8px 0 0; vertical-align: -5px; accent-color: var(--malam); }
   .tombol { width: 100%; min-height: 54px; margin-top: 20px; font: inherit; font-weight: 800; color: #fff; cursor: pointer; background: var(--malam); border: 2px solid var(--malam); border-radius: 12px; }
   .tombol:focus-visible { outline: 3px solid var(--cahaya); outline-offset: 3px; }
   .tombol:disabled { opacity: .6; cursor: progress; }
@@ -128,22 +128,23 @@
   .petunjuk { margin: 6px 0 0; font-size: 13px; color: var(--redup); }
 
   .pilihan.satu { grid-template-columns: 1fr; }
-  .pilihan.satu span { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-content: center; justify-content: stretch; text-align: left; padding: 10px 14px; }
-  .pilihan.satu b { grid-column: 1; line-height: 1.3; }
-  .pilihan.satu small { grid-column: 1; font-size: 13px; font-weight: 500; color: var(--redup); }
-  .pilihan.satu em { grid-column: 2; grid-row: 1 / span 2; align-self: center; text-align: right; font-style: normal; font-size: 15px; font-weight: 800; }
-  .pilihan.satu i { display: block; font-style: normal; font-size: 12px; font-weight: 500; }
+  .pilihan.satu span { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 12px 14px; }
+  .pilihan.satu b { line-height: 1.3; }
+  .pilihan.satu small { font-size: 13px; font-weight: 500; color: var(--redup); }
+  .pilihan.satu em { margin-top: 4px; font-style: normal; font-size: 15px; font-weight: 800; }
+  .pilihan.satu i { margin-left: 4px; font-style: normal; font-size: 12px; font-weight: 500; }
   .pilihan.satu input:checked + span small { color: #D3D6F5; }
 
   .jadwal { margin: 0 0 12px; }
-  .biaya { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; margin: 0 0 12px; padding: 14px 16px; background: #fff; border: 2px solid var(--malam); border-radius: 12px; }
+  .biaya { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 0 0 12px; padding: 14px 16px; background: #fff; border: 2px solid var(--malam); border-radius: 12px; }
   .biaya strong { font-size: 20px; font-weight: 800; }
   a { color: var(--malam); }
   a.tombol { display: flex; align-items: center; justify-content: center; padding: 8px; text-align: center; text-decoration: none; color: #fff; }
   a.tombol + a.tombol { margin-top: 10px; }
-  .info-bayar a { display: inline-block; margin-right: 14px; font-weight: 800; }
+  .info-bayar a { display: inline-block; margin: 0 7px; font-weight: 800; }
   footer { padding-top: 20px; padding-bottom: 36px; font-size: 13px; color: var(--redup); border-top: 1px solid var(--garis); }
   footer p { margin: 0 0 10px; }
+  p, .judul { text-wrap: balance; }
 </style>
 </head>
 <body>
@@ -234,7 +235,7 @@ rdWkZE8Suj34KDe2BJud0s0zVc01At+BiEK3HZUDACweZI6POhVo3QjNPD+yjmqyM2vSn67gH7bZ
 vTPLZZETFAAAAA==
 ">
     <h1>Formulir pendaftaran</h1>
-    <p class="khusus">Khusus member aktif: daftar ulang atau ambil program baru.</p>
+    <p class="khusus">Perpanjangan bimbel untuk member aktif Nura Education.</p>
   </div>
 </header>
 
@@ -281,15 +282,6 @@ vTPLZZETFAAAAA==
   <p class="k-catatan" id="memuat" role="status">Memuat formulir…</p>
 
   <form id="form" novalidate hidden>
-    <fieldset>
-      <legend>Jenis pendaftaran</legend>
-      <div class="pilihan">
-        <label><input type="radio" name="jenis" id="jenis" value="Daftar ulang"><span>Daftar ulang</span></label>
-        <label><input type="radio" name="jenis" value="Program baru"><span>Program baru</span></label>
-      </div>
-      <p class="galat" id="e-jenis"></p>
-    </fieldset>
-
     <fieldset>
       <legend>Data siswa</legend>
       <div class="isian">
@@ -448,10 +440,6 @@ vTPLZZETFAAAAA==
       wadah.appendChild(link);
     });
   }
-  const jenisTerpilih = () => {
-    const el = document.querySelector('input[name=jenis]:checked');
-    return el ? el.value : '';
-  };
   const waSah = (s) => /^08\d{7,11}$/.test(s.replace(/[\s\-.()]/g, '').replace(/^\+?62/, '0'));
   let bukti = null;
   let pesanBerkas = '';
@@ -508,19 +496,13 @@ vTPLZZETFAAAAA==
   }
 
   function perbaruiKartu() {
-    const jenis = jenisTerpilih();
     const p = programTerpilih();
     isiKartu('kNama', val('nama'), 'Nama Siswa');
     $('kNama').classList.toggle('panjang', val('nama').length > 20);
     isiKartu('kKelas', val('kelas'), 'Kelas');
     isiKartu('kSekolah', val('sekolah'), 'Asal sekolah');
-    $('kPernyataan').textContent = 'Sebagai member aktif ' + (!p ? 'yang mengikuti kegiatan belajar Nura Education'
-      : jenis === 'Daftar ulang' ? 'yang mendaftar ulang program ' + p.pendek
-      : jenis === 'Program baru' ? 'yang mengambil program baru ' + p.pendek
-      : 'pada program ' + p.pendek);
+    $('kPernyataan').textContent = 'Sebagai member aktif ' + (p ? 'pada program ' + p.pendek : 'yang mengikuti kegiatan belajar Nura Education');
     $('biaya').textContent = p ? biayaTeks(p) : 'Pilih program dulu';
-    $('lProgram').textContent = jenis === 'Daftar ulang' ? 'Program yang dilanjutkan'
-      : jenis === 'Program baru' ? 'Program baru yang diambil' : 'Program';
   }
 
   function hapusGalat(el) {
@@ -625,7 +607,6 @@ vTPLZZETFAAAAA==
 
   function periksa() {
     const aturan = [
-      ['jenis', () => jenisTerpilih() ? '' : 'Pilih daftar ulang atau program baru.'],
       ['nama', () => val('nama') ? '' : 'Isi nama lengkap siswa.'],
       ['program', () => programTerpilih() ? '' : 'Pilih program.'],
       ['kelas', () => val('kelas') || !programTerpilih() ? '' : 'Pilih kelas.'],
@@ -664,7 +645,7 @@ vTPLZZETFAAAAA==
     $('kartu').classList.add('terkirim');
     const p = programTerpilih();
     tautanAdmin($('waSukses'), (a) => 'Konfirmasi lewat WhatsApp ' + a.nama, [
-      'Halo Admin Nura Education, saya sudah mengirim pendaftaran member aktif.',
+      'Halo Admin Nura Education, saya sudah mengirim pendaftaran perpanjangan bimbel.',
       'Nomor: ' + nomor,
       'Nama: ' + val('nama'),
       'Program: ' + p.nama + ' (' + val('kelas') + ')',
@@ -684,7 +665,8 @@ vTPLZZETFAAAAA==
     minta({
       aksi: 'daftar',
       data: {
-        jenis: jenisTerpilih(), program: programTerpilih().kode, nama: val('nama'),
+        // Formulir ini khusus perpanjangan, jadi jenisnya selalu daftar ulang
+        jenis: 'Daftar ulang', program: programTerpilih().kode, nama: val('nama'),
         sekolah: val('sekolah'), kota: val('kota'), kelas: val('kelas'), waSiswa: val('waSiswa'),
         namaOrtu: val('namaOrtu'), waOrtu: val('waOrtu'), email: val('email'),
         catatan: val('catatan'), setuju: true,
