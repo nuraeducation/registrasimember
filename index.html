@@ -512,7 +512,7 @@ vTPLZZETFAAAAA==
   };
   const rupiah = (n) => 'Rp' + Number(n).toLocaleString('id-ID');
   const biayaTeks = (p) => rupiah(p.biaya) + (p.satuan ? ' ' + p.satuan : '');
-  const waSah = (s) => /^08\d{7,11}$/.test(s.replace(/[\s\-.()]/g, '').replace(/^\+?62/, '0').replace(/^8/, '08'));
+  const waSah = (s) => /^08\d{7,11}$/.test(s.replace(/[\s\p{Pd}\p{Cf}.()]/gu, '').replace(/^\+?62/, '0').replace(/^8/, '08'));
   const emailSah = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
   const terpilih = (nama) => document.querySelector('input[name=' + nama + ']:checked');
 
